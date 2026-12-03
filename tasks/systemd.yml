@@ -1,4 +1,11 @@
 ---
+- name: Mkdir /etc/systemd/system
+  become: true
+  become_user: root
+  ansible.builtin.file:
+    path: /etc/systemd/system
+    state: directory
+    mode: '755'
 - name: Install gitlab-runner systemd service
   become: true
   become_user: root
