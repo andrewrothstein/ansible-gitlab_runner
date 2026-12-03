@@ -1,4 +1,14 @@
 ---
+- name: Mkdir /etc/{conf.d,init.d}
+  become: true
+  become_user: root
+  with_items:
+    - /etc/conf.d
+    - /etc/init.d
+  ansible.builtin.file:
+    path: '{{ item }}'
+    state: directory
+    mode: '755'
 - name: Templatize /etc/{conf.d,init.d}/gitlab-runner
   become: true
   become_user: root

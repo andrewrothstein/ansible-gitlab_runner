@@ -1,38 +1,46 @@
 #!/usr/bin/env sh
 set -e
-DIR=~/Downloads
 MIRROR=https://gitlab-runner-downloads.s3.amazonaws.com
 APP=gitlab-runner
 
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
 dl()
 {
-    local ver=$1
-    local os=$2
-    local arch=$3
-    local dotexe=${4:-}
-    local platform="$os-$arch"
-    local url=$MIRROR/v$ver/binaries/${APP}-${platform}${dotexe}
-    local lfile=$DIR/${APP}-$ver-$platform${dotexe}
-
-    if [ ! -e $lfile ];
-    then
-        curl -sSLf -o $lfile $url
+    ver=$1
+    lsums=$2
+    os=$3
+    arch=$4
+    dotexe=${5:-}
+    platform="${os}-${arch}"
+    file="binaries/${APP}-${platform}${dotexe}"
+    url="${MIRROR}/v${ver}/${file}"
+    sum=$(awk -v f="$file" '$2 == f || $2 == "*" f {print $1}' "$lsums")
+    if ! printf '%s' "$sum" | grep -Eq '^[0-9a-f]{64}$'; then
+        echo "no valid sha256 for ${file} in ${MIRROR}/v${ver}/release.sha256" >&2
+        exit 1
     fi
-
-    printf "    # %s\n" $url
-    printf "    %s: sha256:%s\n" $platform $(sha256sum $lfile | awk '{print $1}')
+    printf "    # %s\n" "$url"
+    printf "    %s: sha256:%s\n" "$platform" "$sum"
 }
 
 dlver () {
-    local ver=$1
-    printf "  '%s':\n" $ver
-    dl $ver linux amd64
-    dl $ver linux 386
-    dl $ver linux arm
-    dl $ver linux arm64
-    dl $ver darwin amd64
-    dl $ver darwin arm64
-    dl $ver windows amd64 .exe
+    ver=$1
+    url="${MIRROR}/v${ver}/release.sha256"
+    lsums="${TMP}/${APP}-${ver}-release.sha256"
+    curl -fsSL --proto '=https' --tlsv1.2 -o "$lsums" "$url"
+    printf "  # %s\n" "$url"
+    printf "  '%s':\n" "$ver"
+    dl "$ver" "$lsums" linux amd64
+    dl "$ver" "$lsums" linux 386
+    dl "$ver" "$lsums" linux arm
+    dl "$ver" "$lsums" linux arm64
+    dl "$ver" "$lsums" darwin amd64
+    dl "$ver" "$lsums" darwin arm64
+    dl "$ver" "$lsums" windows amd64 .exe
 }
 
-dlver ${1:-17.9.1}
+for v in "${@:-19.6.1}"; do
+    dlver "$v"
+done
