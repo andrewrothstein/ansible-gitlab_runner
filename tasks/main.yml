@@ -25,6 +25,7 @@
         url: '{{ gitlab_runner_url }}'
         dest: '{{ gitlab_runner_lexe }}'
         mode: '755'
+        checksum: '{{ gitlab_runner_checksum }}'
       notify: Gitlab_runner_service_restart
 - name: Linking {{ gitlab_runner_link }} to {{ gitlab_runner_lexe }}
   become: true
