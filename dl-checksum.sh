@@ -41,6 +41,6 @@ dlver () {
     dl "$ver" "$lsums" windows amd64 .exe
 }
 
-for v in "${@:-19.6.1}"; do
+for v in "${@:-19.6.2}"; do
     dlver "$v"
 done
