@@ -3,7 +3,7 @@
 
 # https://docs.gitlab.com/runner/install/linux-manually.html#install-1
 
-gitlab_runner_ver: 19.6.2
+gitlab_runner_ver: 19.7.0
 
 gitlab_runner_arch_map:
   386: 386
@@ -2491,3 +2491,35 @@ gitlab_runner_checksums:
     darwin-arm64: sha256:5aee4f73724f0b37e9b2fefaf18ec23b97d6651d22e5031314600927f0275112
     # https://gitlab-runner-downloads.s3.amazonaws.com/v19.6.2/binaries/gitlab-runner-windows-amd64.exe
     windows-amd64: sha256:be8195e5d8b7ea64420c244e63cdfebdb4ec48f4a125d8ddc336b45c9d4bd991
+  # https://gitlab-runner-downloads.s3.amazonaws.com/v19.6.3/release.sha256
+  '19.6.3':
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.6.3/binaries/gitlab-runner-linux-amd64
+    linux-amd64: sha256:07307bfd43aa2b8999c0fce58214c2960a802238d80a7f222bdfc393d50c8e08
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.6.3/binaries/gitlab-runner-linux-386
+    linux-386: sha256:5f4ddb32adddff857a6da1675e56e4a392c06a237f020ce66f1a46eac6a3a4a5
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.6.3/binaries/gitlab-runner-linux-arm
+    linux-arm: sha256:a07e969395c9f471ab0b7f268547f20f1d1d2664f9b1693a18f7529da83af68a
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.6.3/binaries/gitlab-runner-linux-arm64
+    linux-arm64: sha256:4d94bbc72fb1987c7c376659cb8c28662d8c986a9ceabff4e2eb7178b6a0f75f
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.6.3/binaries/gitlab-runner-darwin-amd64
+    darwin-amd64: sha256:2a05a5f3629db7525b9684ae5177a98dde2080a69e36e5b4fe84ab6e20703a3d
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.6.3/binaries/gitlab-runner-darwin-arm64
+    darwin-arm64: sha256:4e0b7875cb025806f2f047241fd63c51ee7c288f6e98eb7984290541ebb86cbb
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.6.3/binaries/gitlab-runner-windows-amd64.exe
+    windows-amd64: sha256:1a9ce3e9abb9cfe70ae53f28bd1f54420b8de3285de619cba4b28e4d433e2a92
+  # https://gitlab-runner-downloads.s3.amazonaws.com/v19.7.0/release.sha256
+  '19.7.0':
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.7.0/binaries/gitlab-runner-linux-amd64
+    linux-amd64: sha256:b6136a264e6576c6ac9df727d1922d39988e85e6163f39009d8bc529d64e8aa1
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.7.0/binaries/gitlab-runner-linux-386
+    linux-386: sha256:ea6393ac51380bc8cd17986393694dd3bdf93c764e861372e9ba4f3d68c4ae91
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.7.0/binaries/gitlab-runner-linux-arm
+    linux-arm: sha256:5baef62ebd91901f8459508a342c9035c95fa00d72dafdce260929e73e7c0c8f
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.7.0/binaries/gitlab-runner-linux-arm64
+    linux-arm64: sha256:496934e52fe0e86cd8b53e4bbcf69635f711f7a9f7f4e55b4257e5612ff13153
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.7.0/binaries/gitlab-runner-darwin-amd64
+    darwin-amd64: sha256:0a627a0b30722d8480dd99e1827e97a2d12a72d6ada1428f40240bc56936d393
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.7.0/binaries/gitlab-runner-darwin-arm64
+    darwin-arm64: sha256:805456f26b95b4ea936ded84688e56abafe882ab25acdaedf7ca7d8b3042c521
+    # https://gitlab-runner-downloads.s3.amazonaws.com/v19.7.0/binaries/gitlab-runner-windows-amd64.exe
+    windows-amd64: sha256:77822bdcb1f6c53c4537548138a187cd0694a6d029f2d342b74db30588e5cfeb
